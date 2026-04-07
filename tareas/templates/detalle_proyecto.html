@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ proyecto.nombre }}{% endblock %}
+
+{% block contenido %}
+<main>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <h1 class="text-center my-5">{{ proyecto.nombre }}</h1>
+                <p>{{ proyecto.descripcion }}</p>
+
+                <div class="d-flex gap-2 mb-4">
+                    <a href="{% url 'editar_proyecto' proyecto.id %}" class="btn btn-warning btn-sm">Editar proyecto</a>
+                    <a href="{% url 'eliminar_proyecto' proyecto.id %}" class="btn btn-danger btn-sm">Eliminar proyecto</a>
+                </div>
+
+                <hr class="pt-4">
+                <h2>Tareas</h2>
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr class="table-success">
+                            <th>Realizado</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="pb-4">
+                    {% for tarea in tareas %}
+                        <tr>
+                            <td>
+                                <form method="post" action="{% url 'toggle_tarea' tarea.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                        {% if tarea.completada %}
+                                            ✅
+                                        {% else %}
+                                            ❌
+                                        {% endif %}
+                                    </button>
+                                </form>
+                            </td>
+                            <td>{{ tarea.titulo }}</td>
+                            <td>{{ tarea.descripcion }}</td>
+                            <td>
+                                <a href="{% url 'editar_tarea' tarea.id %}" class="btn btn-warning btn-sm">Editar</a>
+                                <a href="{% url 'eliminar_tarea' tarea.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">No hay tareas aún.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+                <hr>
+
+                <h2 class="pt-4 pb-3">Agregar tarea</h2>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-success">Guardar tarea</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+# Entorno virtual
+mi_env/
+
+# Base de datos
+db.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de distribución
+*.egg-info/
+dist/
+build/
